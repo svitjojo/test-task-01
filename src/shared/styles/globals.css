@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* ─── Theme tokens ─── */
+
+[data-theme="urban-cartoon"] {
+  --primary: #ffd700;
+  --primary-hover: #c9a800;
+  --secondary: #1e1c10;
+  --bg: #fff9e8;
+  --surface: #ffffff;
+  --themed-text: #1e1c10;
+  --border: #1e1c10;
+  --accent: #1e1c10;
+  --card-img-bg: #1e1c10;
+  --badge-bg: #ffd700;
+  --badge-text: #1e1c10;
+  --price-color: #1e1c10;
+  --btn-text: #1e1c10;
+  --desc-text: #5e5e5e;
+  --header-text-align: left;
+  --font-body: "Work Sans", sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --container-px: 1.5rem;
+  --container-py: 2.5rem;
+  --grid-gap: 2.5rem;
+  --title-case: uppercase;
+  --card-shadow: 8px 8px 0px 0px #1e1c10;
+}
+
+[data-theme="dark-minimalizm"] {
+  --primary: #4a7c59;
+  --primary-hover: #3d6649;
+  --secondary: #90b39d;
+  --bg: #041109;
+  --surface: #0c2115;
+  --themed-text: #c9eed6;
+  --border: transparent;
+  --accent: #071510;
+  --card-img-bg: #071510;
+  --badge-bg: #112d1a;
+  --badge-text: #90b39d;
+  --price-color: #90b39d;
+  --btn-text: #041109;
+  --desc-text: #90b39d;
+  --header-text-align: center;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+  --container-px: 3rem;
+  --container-py: 6rem;
+  --grid-gap: 2rem;
+  --title-case: none;
+}
+
+/* ─── Tailwind v4 theme mapping ─── */
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-themed-text: var(--themed-text);
+  --color-border-themed: var(--border);
+  --color-accent: var(--accent);
+  --color-card-img-bg: var(--card-img-bg);
+  --color-badge-bg: var(--badge-bg);
+  --color-badge-text: var(--badge-text);
+  --color-price: var(--price-color);
+  --color-btn-text: var(--btn-text);
+  --color-desc-text: var(--desc-text);
+  --font-family-body: var(--font-body);
+  --font-family-heading: var(--font-heading);
+  --max-w-container: 1280px;
+}
+
+/* ─── Layout components ─── */
+
+@layer components {
+  .page-container {
+    max-width: var(--max-w-container);
+    margin-inline: auto;
+    padding-inline: var(--container-px);
+    padding-block: var(--container-py);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: var(--grid-gap);
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .store-header-inner {
+    text-align: var(--header-text-align);
+  }
+
+  .title-themed {
+    text-transform: var(--title-case);
+  }
+}
+
+[data-theme="dark-minimalizm"] .urban-only {
+  display: none !important;
+}
+
+[data-theme="urban-cartoon"] .dark-only {
+  display: none !important;
+}
+
+[data-theme="dark-minimalizm"] .product-card-img {
+  height: 340px;
+  aspect-ratio: 4 / 5;
+}
+
+[data-theme="urban-cartoon"] .product-card-img {
+  height: 372px;
+  aspect-ratio: 1 / 1;
+}
+
+[data-theme="urban-cartoon"] {
+  @media (min-width: 1024px) {
+    .product-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  main {
+    padding-top: 3rem;
+  }
+}
+
+[data-theme="dark-minimalizm"] {
+  @media (min-width: 1024px) {
+    .product-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 1280px) {
+    .product-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  main {
+    padding-top: 5rem;
+  }
+}
